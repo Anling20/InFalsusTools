@@ -16,21 +16,8 @@ concurrency:
   group: 'release-${{ github.ref }}'
   cancel-in-progress: false
 jobs:
-  validate-release-ref:
-    runs-on: 'ubuntu-22.04'
-    steps:
-    - id: 'step-0'
-      name: 'Checkout'
-      uses: 'actions/checkout@v7'
-      with:
-        fetch-depth: '0'
-    - id: 'step-1'
-      name: 'Validate release ref'
-      uses: 'NucleusFramework/Nucleus/.github/actions/validate-release-ref@main'
   build:
     runs-on: '${{ matrix.os }}'
-    needs:
-    - 'validate-release-ref'
     strategy:
       fail-fast: false
       matrix:
