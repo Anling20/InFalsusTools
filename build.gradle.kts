@@ -5,9 +5,9 @@ import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 plugins {
     kotlin("multiplatform") version "2.4.21"
     id("org.jetbrains.kotlin.plugin.compose") version "2.4.21"
-    id("org.jetbrains.compose") version "1.12.1"
+    id("org.jetbrains.compose") version "1.13.0"
     id("org.jetbrains.kotlin.plugin.serialization") version "2.4.21"
-    id("dev.nucleusframework") version "2.5.18"
+    id("dev.nucleusframework") version "3.0.9"
 }
 
 group = "cn.anling"
@@ -49,11 +49,11 @@ kotlin {
         }
 
         commonMain.dependencies {
-            implementation("org.jetbrains.compose.runtime:runtime:1.12.1")
-            implementation("org.jetbrains.compose.ui:ui:1.12.1")
-            implementation("org.jetbrains.compose.foundation:foundation:1.12.1")
+            implementation("org.jetbrains.compose.runtime:runtime:1.13.0")
+            implementation("org.jetbrains.compose.ui:ui:1.13.0")
+            implementation("org.jetbrains.compose.foundation:foundation:1.13.0")
             implementation("org.jetbrains.compose.material3:material3:1.12.0-alpha03")
-            implementation("org.jetbrains.compose.components:components-resources:1.12.1")
+            implementation("org.jetbrains.compose.components:components-resources:1.13.0")
 
             implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0-RC")
             implementation("dev.chrisbanes.haze:haze-blur:2.0.1")
@@ -71,12 +71,12 @@ kotlin {
         jvmMain.dependencies {
             implementation(compose.desktop.currentOs)
 
-            implementation("dev.nucleusframework:nucleus.nucleus-application:2.5.18")
-            implementation("dev.nucleusframework:nucleus.decorated-window-tao:2.5.18")
-            implementation("dev.nucleusframework:nucleus.taskbar-progress-tao:2.5.18")
-            implementation("dev.nucleusframework:nucleus.updater-runtime:2.5.18")
-            implementation("dev.nucleusframework:nucleus.native-http:2.5.18")
-            implementation("dev.nucleusframework:nucleus.global-hotkey:2.5.18")
+            implementation("dev.nucleusframework:nucleus.nucleus-application:3.0.9")
+            implementation("dev.nucleusframework:nucleus.window-runtime:3.0.9")
+            implementation("dev.nucleusframework:nucleus.taskbar-progress-tao:3.0.9")
+            implementation("dev.nucleusframework:nucleus.updater-runtime:3.0.9")
+            implementation("dev.nucleusframework:nucleus.native-http:3.0.9")
+            implementation("dev.nucleusframework:nucleus.global-hotkey:3.0.9")
 
             runtimeOnly("ch.qos.logback:logback-classic:1.6.6")
         }
