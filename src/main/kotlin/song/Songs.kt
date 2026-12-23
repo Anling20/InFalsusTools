@@ -81,6 +81,14 @@ object Songs {
     val lostonesweeping = Song(87, "lostonesweeping")
     val nonbreathoblige = Song(88, "nonbreathoblige")
     val kakushicommand = Song(89, "kakushicommand")
+    val gracesofheaven = Song(90, "gracesofheaven")
+    val hercules = Song(91, "hercules")
+    val seethelights = Song(92, "seethelights")
+    val twisteddropparty = Song(93, "twisteddropparty")
+    val hoperewrites = Song(94, "hoperewrites")
+    val windagain = Song(95, "windagain")
+    val anothersphere = Song(96, "anothersphere")
+    val elysium = Song(97, "elysium")
 
     val entries = listOf(
         alamode,
@@ -163,5 +171,13 @@ object Songs {
         lostonesweeping,
         nonbreathoblige,
         kakushicommand,
+        gracesofheaven,
+        hercules,
+        seethelights,
+        twisteddropparty,
+        hoperewrites,
+        windagain,
+        anothersphere,
+        elysium,
     )
 }

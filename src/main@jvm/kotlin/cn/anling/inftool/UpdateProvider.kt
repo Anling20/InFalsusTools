@@ -5,11 +5,14 @@ import dev.nucleusframework.updater.exception.NetworkException
 import dev.nucleusframework.updater.provider.UpdateProvider
 import io.ktor.client.call.*
 import io.ktor.client.engine.cio.*
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.*
 import io.ktor.http.*
+import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 import java.net.http.HttpClient
 
 class GitCodeProvider(
@@ -17,7 +20,13 @@ class GitCodeProvider(
     private val repo: String,
     private val token: String? = null,
 ) : UpdateProvider {
-    private val client = io.ktor.client.HttpClient(CIO)
+    private val client = io.ktor.client.HttpClient(CIO) {
+        install(ContentNegotiation) {
+            json(Json {
+                ignoreUnknownKeys = true
+            })
+        }
+    }
     private var apiBaseUrl = "https://api.gitcode.com/api/v5"
     private val baseUrl = "https://gitcode.com"
 

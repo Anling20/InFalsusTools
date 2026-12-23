@@ -217,10 +217,10 @@ object SettingPage {
     @Composable
     context(_: HomeModel, _: LocalizationContext)
     fun Page(
-        viewModel: ViewModel,
+        vm: ViewModel,
         onUpdateGameRecords: suspend () -> Unit,
     ) = Content(
-        viewModel = viewModel,
+        vm = vm,
         onUpdateGameRecords = onUpdateGameRecords,
     )
 
@@ -229,14 +229,14 @@ object SettingPage {
     private fun Content(
         scope: CoroutineScope = rememberCoroutineScope(),
         focusManager: FocusManager = LocalFocusManager.current,
-        viewModel: ViewModel,
+        vm: ViewModel,
         onUpdateGameRecords: suspend () -> Unit,
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(24.dp),
             modifier = Modifier.fillMaxSize(),
         ) {
-            val state = rememberTextFieldState(viewModel.username)
+            val state = rememberTextFieldState(vm.username)
             TextField(
                 state = state,
                 label = { Text(i18n("setting.username")) },
@@ -250,12 +250,12 @@ object SettingPage {
                     .unfocusOnPressEnter(focusManager)
                     .onFocusChanged { focusState ->
                         if (!focusState.isFocused) {
-                            viewModel.username = state.text.toString()
+                            vm.username = state.text.toString()
                         }
                     },
             )
             ClickableTextField(
-                value = viewModel.saveFile.absolutePath(),
+                value = vm.saveFile.absolutePath(),
                 label = { Text(i18n("setting.save_file")) },
                 trailingIcon = {
                     Icon(
@@ -273,7 +273,7 @@ object SettingPage {
                     val file = FileKit.openFilePicker(
                         type = FileKitType.File("sav"),
                         mode = FileKitMode.Single,
-                        directory = viewModel.saveFile.parent()?.let {
+                        directory = vm.saveFile.parent()?.let {
                             when (it.exists() && it.isDirectory()) {
                                 true -> it
                                 else -> null
@@ -281,7 +281,7 @@ object SettingPage {
                         },
                     )
                     if (file != null) {
-                        viewModel.saveFile = file
+                        vm.saveFile = file
                         scope.launch(Dispatchers.IO) {
                             onUpdateGameRecords()
                         }
@@ -291,7 +291,7 @@ object SettingPage {
             )
 
             DropdownMenu(
-                text = viewModel.potentialAlgorithm.name,
+                text = vm.potentialAlgorithm.name,
                 label = i18n("setting.potential_algorithm"),
             ) { onExpandedChange ->
                 PotentialAlgorithm.builtin.forEach { algorithm ->
@@ -299,7 +299,7 @@ object SettingPage {
                         text = { Text(algorithm.name) },
                         onClick = {
                             onExpandedChange(false)
-                            viewModel.potentialAlgorithmString = "builtin:" + algorithm.id
+                            vm.potentialAlgorithmString = "builtin:" + algorithm.id
                             scope.launch(Dispatchers.IO) {
                                 onUpdateGameRecords()
                             }
@@ -308,35 +308,35 @@ object SettingPage {
                 }
             }
             DropdownMenu(
-                text = viewModel.address.dropLast(".json".length),
+                text = vm.address.dropLast(".json".length),
                 label = i18n("setting.memory_address_version"),
             ) { onExpandedChange ->
-                viewModel.addressMap.forEach { (file, _) ->
+                vm.addressMap.forEach { (file, _) ->
                     DropdownMenuItem(
                         text = { Text(file.dropLast(".json".length)) },
                         onClick = {
                             onExpandedChange(false)
-                            viewModel.address = file
+                            vm.address = file
                         },
                     )
                 }
             }
             DropdownMenu(
-                text = i18n(viewModel.dataSource.i18nKey),
+                text = i18n(vm.dataSource.i18nKey),
                 label = i18n("setting.data_source"),
             ) { onExpandedChange ->
-                viewModel.dataSourceCandidates.forEach { item ->
+                vm.dataSourceCandidates.forEach { item ->
                     DropdownMenuItem(
                         text = { Text(i18n(item.i18nKey)) },
                         onClick = {
                             onExpandedChange(false)
-                            viewModel.dataSource = item
+                            vm.dataSource = item
                             scope.launch {
                                 homeModel.waiting = true
                                 launch {
                                     homeModel.snackbarHostState.showSnackbar(i18n("setting.snackbar.data_updating"))
                                 }
-                                viewModel.updateData()
+                                vm.updateData()
                                     .onSuccess {
                                         onUpdateGameRecords()
                                         launch {
@@ -356,21 +356,21 @@ object SettingPage {
                 }
             }
             DropdownMenu(
-                text = i18n(viewModel.versionUpdateSource.i18nKey),
+                text = i18n(vm.versionUpdateSource.i18nKey),
                 label = i18n("setting.version_update_source"),
             ) { onExpandedChange ->
-                viewModel.versionUpdateSourceCandidates.forEach { item ->
+                vm.versionUpdateSourceCandidates.forEach { item ->
                     DropdownMenuItem(
                         text = { Text(i18n(item.i18nKey)) },
                         onClick = {
                             onExpandedChange(false)
-                            viewModel.versionUpdateSource = item
+                            vm.versionUpdateSource = item
                         },
                     )
                 }
             }
             DropdownMenu(
-                text = viewModel.language.displayText,
+                text = vm.language.displayText,
                 label = i18n("setting.language"),
             ) { onExpandedChange ->
                 Language.entries.forEach { item ->
@@ -378,7 +378,7 @@ object SettingPage {
                         text = { Text(item.displayText) },
                         onClick = {
                             onExpandedChange(false)
-                            viewModel.language = item
+                            vm.language = item
                             currentLanguage = item
                         },
                     )

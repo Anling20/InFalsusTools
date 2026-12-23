@@ -4,8 +4,6 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -18,8 +16,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import cn.anling.inftool.DiveCardFlat
-import cn.anling.inftool.ProcessedDiveRecord
 import cn.anling.inftool.localization.LocalizationContext
 import cn.anling.inftool.localization.i18n
 import cn.anling.inftool.model.ModuleAchievementsImageModel
@@ -80,6 +76,20 @@ fun ColumnScope.ModulePotentialWindowContent(
             Checkbox(
                 checked = model.onlyDisplayInResultsScene,
                 onCheckedChange = { model.onlyDisplayInResultsScene = it },
+            )
+        }
+        Row(
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(
+                text = i18n("module.potential_window.auto_start"),
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Checkbox(
+                checked = model.autoStart,
+                onCheckedChange = { model.autoStart = it },
             )
         }
     }
@@ -444,29 +454,6 @@ fun ColumnScope.ModuleAchievementsImageContent(
                 color = MaterialTheme.colorScheme.onSurface,
                 fontSize = 24.sp,
                 maxLines = 1,
-            )
-        }
-    }
-}
-
-@Composable
-context(_: LocalizationContext)
-fun ModulePlayHistoriesContent(records: List<ProcessedDiveRecord>) {
-    LazyColumn(
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier.fillMaxSize(),
-    ) {
-        items(records.reversed()) { record ->
-            DiveCardFlat(
-                clearType = record.clearType,
-                image = record.song.name,
-                difficult = record.difficult,
-                level = record.level,
-                titleKey = "song_title.${record.song.name}",
-                score = record.score,
-                potential = record.potential,
-                grading = record.grading,
-                judgement = record.judgement,
             )
         }
     }

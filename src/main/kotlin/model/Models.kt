@@ -12,7 +12,9 @@ import com.russhwolf.settings.*
 import io.github.vinceglb.filekit.PlatformFile
 import io.ktor.client.*
 import io.ktor.client.engine.cio.*
+import io.ktor.client.plugins.*
 import kotlinx.coroutines.channels.Channel
+import kotlinx.serialization.json.Json
 
 class GameRecordsModel {
     val historyRecords = mutableStateListOf<ProcessedDiveRecord>()
@@ -46,28 +48,40 @@ class HomeModel(
     settings: Settings,
     initialSaveFile: String,
 ) {
-    val httpClient = HttpClient(CIO)
-    val snackbarHostState = SnackbarHostState()
+    val httpClient = HttpClient(CIO) {
+        install(HttpTimeout) {
+            requestTimeoutMillis = 10000
+        }
 
-    var destination by mutableStateOf<HomeDestination>(HomeDestination.Home)
-    var startedPotentialWindow by mutableStateOf(false)
-    var waiting by mutableStateOf(false)
-    var displayingB30Preview by mutableStateOf(false)
-    var displayingAchievementsPreview by mutableStateOf(false)
-    var renderRequestChannel = Channel<RenderRequest>()
+        install(HttpRequestRetry) {
+            retryOnServerErrors(maxRetries = 3)
+            exponentialDelay()
+        }
+    }
+    val snackbarHostState = SnackbarHostState()
 
     val modulePotentialWindowModel = ModulePotentialWindowModel(settings)
     val modulePotentialImageModel = ModulePotentialImageModel(settings)
     val moduleAchievementsImageModel = ModuleAchievementsImageModel(settings)
-    val modulePlayHistoriesModel = ModulePlayHistoriesModel()
 
     val settingModel = SettingPage.ViewModel(settings, initialSaveFile, httpClient)
+
+    var destination by mutableStateOf<HomeDestination>(HomeDestination.Home)
+    var startedPotentialWindow by mutableStateOf(modulePotentialWindowModel.autoStart)
+    var waiting by mutableStateOf(false)
+    var displayingB30Preview by mutableStateOf(false)
+    var displayingAchievementsPreview by mutableStateOf(false)
+    var renderRequestChannel = Channel<RenderRequest>()
 }
 
 class ModulePotentialWindowModel(settings: Settings) {
     var scale by settings.float("PotentialWindow.scale", 1.0F).toComposeStated()
     var onlyDisplayInResultsScene by settings.boolean(
         key = "PotentialWindow.onlyDisplayInResultsScene",
+        defaultValue = false,
+    ).toComposeStated()
+    var autoStart by settings.boolean(
+        key = "PotentialWindow.autoStart",
         defaultValue = false,
     ).toComposeStated()
 }
@@ -88,4 +102,12 @@ class ModuleAchievementsImageModel(settings: Settings) {
     var useNeoCard by settings.boolean("AchievementsImage.useNeoCard", true).toComposeStated()
 }
 
-class ModulePlayHistoriesModel
+class ModuleGameTweakModel(settings: Settings) {
+    var muteGameInBackground by settings.boolean("GameTweak.muteGameInBackground", true).toComposeStated()
+    var keyMappingJson by settings.string("GameTweak.keyMappings", "").toComposeStated()
+    var keyMapping: List<Pair<Int, Int>>
+        get() = Json.decodeFromString(keyMappingJson)
+        set(value) {
+            keyMappingJson = Json.encodeToString(value)
+        }
+}

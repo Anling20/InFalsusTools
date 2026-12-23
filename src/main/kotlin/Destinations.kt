@@ -14,4 +14,7 @@ sealed class ModuleDestination {
     data object AchievementsImage : ModuleDestination()
     data object PlayHistories : ModuleDestination()
     data object Ranking : ModuleDestination()
+    data object DataSummary : ModuleDestination()
+    data object InputDisplay : ModuleDestination()
+    data object GameTweak : ModuleDestination()
 }

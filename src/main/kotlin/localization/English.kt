@@ -20,9 +20,13 @@ private val container = LocalizationContainer(
     "sidebar.module.achievements_image" to "Achievements Image",
     "sidebar.module.play_histories" to "Play Histories",
     "sidebar.module.ranking" to "Ranking",
+    "sidebar.module.data_summary" to "Data Summary",
+    "sidebar.module.input_display" to "Input Display",
+    "sidebar.module.game_tweak" to "Game Tweak",
 
     "module.potential_window.scale" to "Scale",
     "module.potential_window.only_display_in_results_scene" to "Only display in results scene",
+    "module.potential_window.auto_start" to "Auto start",
     "module.potential_window.stop" to "Stop",
     "module.potential_window.start" to "Start",
 
@@ -46,6 +50,8 @@ private val container = LocalizationContainer(
 
     "module.achievements_image.snackbar.generated_to_file" to "Generated to file",
     "module.achievements_image.snackbar.generated_to_clipboard" to "Generated to clipboard",
+
+    "module.play_histories.search" to "Search",
 
     "module.ranking.search" to "Search",
     "module.ranking.upload_your_data" to "Upload your data",
@@ -167,4 +173,12 @@ private val container = LocalizationContainer(
     "song_title.lostonesweeping" to "Lost One's Weeping",
     "song_title.nonbreathoblige" to "Non-breath oblige",
     "song_title.kakushicommand" to "Apparently there's a cheat code to happiness",
+    "song_title.gracesofheaven" to "Graces of Heaven",
+    "song_title.hercules" to "Hercules",
+    "song_title.seethelights" to "See the Lights!",
+    "song_title.twisteddropparty" to "Twisted Drop Party",
+    "song_title.hoperewrites" to "Hope Rewrites",
+    "song_title.windagain" to "Wind Again",
+    "song_title.anothersphere" to "Reverie For The Another Sphere",
+    "song_title.elysium" to "Elysium",
 )

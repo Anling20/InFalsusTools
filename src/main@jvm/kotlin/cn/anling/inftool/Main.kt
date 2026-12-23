@@ -107,7 +107,7 @@ suspend fun main(args: Array<String>) {
                     Files.list(root).use { steamIdDirs ->
                         steamIdDirs
                             .filter { Files.isDirectory(it) }
-                            .map { it.resolve("release/savestate_V3.sav") }
+                            .map { it.resolve("release/savestate_V6.sav") }
                             .filter { Files.isRegularFile(it) }
                             .toList()
                             .first()

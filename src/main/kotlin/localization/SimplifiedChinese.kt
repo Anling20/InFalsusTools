@@ -18,9 +18,13 @@ private val container = LocalizationContainer(
     "sidebar.module.achievements_image" to "谱面达成图片",
     "sidebar.module.play_histories" to "游玩记录",
     "sidebar.module.ranking" to "排行榜",
+    "sidebar.module.data_summary" to "数据概览",
+    "sidebar.module.input_display" to "输入显示",
+    "sidebar.module.game_tweak" to "游戏调整",
 
     "module.potential_window.scale" to "缩放",
     "module.potential_window.only_display_in_results_scene" to "仅在结算场景显示",
+    "module.potential_window.auto_start" to "自动启动",
     "module.potential_window.stop" to "停止",
     "module.potential_window.start" to "启动",
 
@@ -44,6 +48,8 @@ private val container = LocalizationContainer(
 
     "module.achievements_image.snackbar.generated_to_file" to "已生成到文件",
     "module.achievements_image.snackbar.generated_to_clipboard" to "已生成到剪切板",
+
+    "module.play_histories.search" to "搜索",
 
     "module.ranking.search" to "搜索",
     "module.ranking.upload_your_data" to "上传你的数据",

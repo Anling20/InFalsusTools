@@ -60,13 +60,13 @@ object RankingPage {
     @Composable
     context(_: LocalizationContext)
     fun Page(
-        viewModel: ViewModel,
+        vm: ViewModel,
         onUploadData: () -> Unit,
         selfName: String,
         ranking: Ranking,
     ) {
         Content(
-            viewModel = viewModel,
+            vm = vm,
             onUploadData = onUploadData,
             selfName = selfName,
             ranking = ranking,
@@ -76,7 +76,7 @@ object RankingPage {
     @Composable
     context(_: LocalizationContext)
     private fun Content(
-        viewModel: ViewModel,
+        vm: ViewModel,
         onUploadData: () -> Unit,
         selfName: String,
         ranking: Ranking,
@@ -89,7 +89,7 @@ object RankingPage {
             ) {
                 when (innerSelection) {
                     null -> Selection(
-                        viewModel = viewModel,
+                        vm = vm,
                         onUploadData = onUploadData,
                         onSelect = { song, difficult -> selection = song to difficult },
                     )
@@ -102,7 +102,7 @@ object RankingPage {
                             difficult = difficult,
                             onBack = { selection = null },
                             selfName = selfName,
-                            records = ranking[song.id]?.get(difficult) ?: emptyList(),
+                            records = ranking[song.id]?.get(difficult)?.sortedByDescending { it.score } ?: emptyList(),
                         )
                     }
                 }
@@ -113,7 +113,7 @@ object RankingPage {
     @Composable
     context(_: LocalizationContext)
     private fun Selection(
-        viewModel: ViewModel,
+        vm: ViewModel,
         onUploadData: () -> Unit,
         onSelect: (Song, Difficult) -> Unit,
     ) {
@@ -123,7 +123,7 @@ object RankingPage {
             modifier = Modifier.fillMaxWidth()
         ) {
             TextField(
-                state = viewModel.searchBarState,
+                state = vm.searchBarState,
                 label = { Text(i18n("module.ranking.search")) },
                 lineLimits = TextFieldLineLimits.SingleLine,
                 colors = TextFieldDefaults.colors(
@@ -152,8 +152,8 @@ object RankingPage {
             modifier = Modifier.fillMaxSize(),
         ) {
             items(
-                viewModel.songs.filter { (song, _) ->
-                    val search = viewModel.searchBarState.text.toString().lowercase(getDefault())
+                vm.songs.filter { (song, _) ->
+                    val search = vm.searchBarState.text.toString().lowercase(getDefault())
                     or(
                         search in song.id.toString(),
                         search in song.name,
@@ -323,7 +323,7 @@ object RankingPage {
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.fillMaxSize(),
         ) {
-            itemsIndexed(records.sortedByDescending { it.score }) { index, record ->
+            itemsIndexed(records) { index, record ->
                 RecordCard(
                     record = record,
                     position = index + 1,

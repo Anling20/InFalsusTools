@@ -29,14 +29,14 @@ object MorePage {
     @Composable
     context(_: LocalizationContext)
     fun Page(
-        viewModel: ViewModel,
+        vm: ViewModel,
         onCheckUpdate: () -> Unit,
         onHistoryVersions: () -> Unit,
         onOpenDataFolder: () -> Unit,
         onOpenGitHub: () -> Unit,
     ) {
         Content(
-            viewModel = viewModel,
+            vm = vm,
             onCheckUpdate = onCheckUpdate,
             onHistoryVersions = onHistoryVersions,
             onOpenDataFolder = onOpenDataFolder,
@@ -47,7 +47,7 @@ object MorePage {
     @Composable
     context(_: LocalizationContext)
     private fun Content(
-        viewModel: ViewModel,
+        vm: ViewModel,
         onCheckUpdate: () -> Unit,
         onHistoryVersions: () -> Unit,
         onOpenDataFolder: () -> Unit,
@@ -64,7 +64,7 @@ object MorePage {
                 onOpenGitHub = onOpenGitHub,
             )
             About(
-                viewModel = viewModel,
+                viewModel = vm,
             )
         }
     }

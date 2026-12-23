@@ -13,7 +13,10 @@ import cn.anling.inftool.song.selectLevel
 import io.github.vinceglb.filekit.PlatformFile
 import io.github.vinceglb.filekit.readBytes
 import io.github.vinceglb.filekit.readString
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.runBlocking
 import kotlin.math.floor
 import kotlin.math.min
@@ -84,6 +87,10 @@ suspend fun PlatformFile.readBytesWhenAvailable(): ByteArray {
     while (true) {
         runCatching {
             return readBytes()
+        }.onFailure {
+            if (it is CancellationException) {
+                currentCoroutineContext().ensureActive()
+            }
         }
         delay(50.milliseconds)
     }

@@ -13,10 +13,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.text.style.TextAlign
@@ -51,13 +49,6 @@ fun DiveCardFlat(
         modifier = Modifier
             .fillMaxWidth()
             .height(144.dp)
-            .dropShadow(
-                shape = RoundedCornerShape(12.dp),
-                shadow = Shadow(
-                    radius = 8.dp,
-                    alpha = 0.3F,
-                ),
-            )
             .clip(RoundedCornerShape(12.dp))
             .background(
                 brush = when (clearType) {

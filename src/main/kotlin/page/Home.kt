@@ -26,6 +26,8 @@ import cn.anling.inftool.localization.LocalizationContext
 import cn.anling.inftool.localization.i18n
 import cn.anling.inftool.model.GameRecordsModel
 import cn.anling.inftool.model.HomeModel
+import cn.anling.inftool.page.module.GameTweak
+import cn.anling.inftool.page.module.PlayHistories
 import cn.anling.inftool.page.module.RankingPage
 import cn.anling.inftool.parser.ImageGenerationType.Clipboard
 import cn.anling.inftool.parser.ImageGenerationType.File
@@ -44,7 +46,9 @@ import io.github.vinceglb.filekit.absolutePath
 import io.github.vinceglb.filekit.dialogs.compose.util.encodeToByteArray
 import io.github.vinceglb.filekit.dialogs.openFileSaver
 import io.github.vinceglb.filekit.write
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -632,6 +636,9 @@ private fun Content(
                                                                         }
                                                                     }
                                                                 } catch (e: Throwable) {
+                                                                    if (e is CancellationException) {
+                                                                        ensureActive()
+                                                                    }
                                                                     println("Error: ${e.message}")
                                                                     e.printStackTrace()
                                                                 } finally {
@@ -718,6 +725,9 @@ private fun Content(
                                                                         }
                                                                     }
                                                                 } catch (e: Throwable) {
+                                                                    if (e is CancellationException) {
+                                                                        ensureActive()
+                                                                    }
                                                                     println("Error: ${e.message}")
                                                                     e.printStackTrace()
                                                                 } finally {
@@ -745,31 +755,35 @@ private fun Content(
                                 )
                             }
 
-                            ModuleDestination.PlayHistories -> context(model.modulePlayHistoriesModel) {
-                                ModulePlayHistoriesContent(
-                                    records = gameRecordsModel.historyRecords,
-                                )
-                            }
+                            ModuleDestination.PlayHistories -> PlayHistories.Page(
+                                vm = PlayHistories.ViewModel(gameRecordsModel.historyRecords),
+                            )
 
                             ModuleDestination.Ranking -> RankingPage.Page(
-                                viewModel = RankingPage.ViewModel(),
+                                vm = RankingPage.ViewModel(),
                                 onUploadData = onUploadData,
                                 selfName = model.settingModel.username,
                                 ranking = model.settingModel.ranking,
+                            )
+
+                            ModuleDestination.DataSummary -> Unit
+                            ModuleDestination.InputDisplay -> Unit
+                            ModuleDestination.GameTweak -> GameTweak.Page(
+                                vm = GameTweak.ViewModel()
                             )
                         }
 
                         HomeDestination.Terminal -> Unit
 
                         HomeDestination.Setting -> SettingPage.Page(
-                            viewModel = model.settingModel,
+                            vm = model.settingModel,
                             onUpdateGameRecords = {
                                 gameRecordsModel.update(model.settingModel)
                             },
                         )
 
                         HomeDestination.More -> MorePage.Page(
-                            viewModel = MorePage.ViewModel(
+                            vm = MorePage.ViewModel(
                                 version = version,
                                 updateChannel = "alpha",
                             ),

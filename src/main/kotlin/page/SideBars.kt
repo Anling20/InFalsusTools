@@ -30,7 +30,6 @@ import dev.chrisbanes.haze.blur.material3.Material3
 import org.jetbrains.compose.resources.painterResource
 
 @Composable
-context(_: LocalizationContext)
 fun HomeSideBarContent(
     hazeState: HazeState,
     destination: HomeDestination,
@@ -249,6 +248,57 @@ fun ModuleSideBarContent(
                     interactionSource = rankingSource,
                     indication = null,
                     onClick = { onChangeDestination(ModuleDestination.Ranking) },
+                ),
+            )
+            val dataSummarySource = remember { MutableInteractionSource() }
+            Text(
+                text = i18n("sidebar.module.data_summary"),
+                color = animateColorAsState(
+                    when (destination == ModuleDestination.DataSummary || dataSummarySource.collectIsHoveredAsState().value) {
+                        true -> MaterialTheme.colorScheme.primary
+                        else -> MaterialTheme.colorScheme.onSurface
+                    }
+                ).value,
+                fontSize = 14.sp,
+                lineHeight = 18.sp,
+                modifier = Modifier.clickable(
+                    interactionSource = dataSummarySource,
+                    indication = null,
+                    onClick = { onChangeDestination(ModuleDestination.DataSummary) },
+                ),
+            )
+            val inputDisplaySource = remember { MutableInteractionSource() }
+            Text(
+                text = i18n("sidebar.module.input_display"),
+                color = animateColorAsState(
+                    when (destination == ModuleDestination.InputDisplay || inputDisplaySource.collectIsHoveredAsState().value) {
+                        true -> MaterialTheme.colorScheme.primary
+                        else -> MaterialTheme.colorScheme.onSurface
+                    }
+                ).value,
+                fontSize = 14.sp,
+                lineHeight = 18.sp,
+                modifier = Modifier.clickable(
+                    interactionSource = inputDisplaySource,
+                    indication = null,
+                    onClick = { onChangeDestination(ModuleDestination.InputDisplay) },
+                ),
+            )
+            val gameTweakSource = remember { MutableInteractionSource() }
+            Text(
+                text = i18n("sidebar.module.game_tweak"),
+                color = animateColorAsState(
+                    when (destination == ModuleDestination.GameTweak || gameTweakSource.collectIsHoveredAsState().value) {
+                        true -> MaterialTheme.colorScheme.primary
+                        else -> MaterialTheme.colorScheme.onSurface
+                    }
+                ).value,
+                fontSize = 14.sp,
+                lineHeight = 18.sp,
+                modifier = Modifier.clickable(
+                    interactionSource = gameTweakSource,
+                    indication = null,
+                    onClick = { onChangeDestination(ModuleDestination.GameTweak) },
                 ),
             )
         }
