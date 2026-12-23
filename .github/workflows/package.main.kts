@@ -9,7 +9,6 @@
 @file:DependsOn("actions:setup-node:v7")
 @file:DependsOn("actions:download-artifact:v8")
 @file:DependsOn("gradle:actions__setup-gradle:v6")
-@file:DependsOn("NucleusFramework:Nucleus__.github__actions__validate-release-ref:main")
 @file:DependsOn("NucleusFramework:Nucleus__.github__actions__setup-nucleus:main")
 @file:DependsOn("NucleusFramework:Nucleus__.github__actions__generate-update-yml:main")
 @file:DependsOn("NucleusFramework:Nucleus__.github__actions__publish-release:main")
@@ -50,26 +49,9 @@ workflow(
         Permission.Contents to Mode.Write,
     ),
 ) {
-    val validateReleaseRef = job(
-        id = "validate-release-ref",
-        runsOn = RunnerType.Ubuntu2204,
-    ) {
-        uses(
-            action = Checkout(
-                fetchDepth = Checkout.FetchDepth.Value(0),
-            ),
-            name = "Checkout",
-        )
-        uses(
-            action = NucleusGithubActionsValidateReleaseRef_Untyped(),
-            name = "Validate release ref",
-        )
-    }
-
     val build = job(
         id = "build",
         runsOn = RunnerType.Custom(expr("matrix.os")),
-        needs = listOf(validateReleaseRef),
         _customArguments = mapOf(
             "strategy" to mapOf(
                 "fail-fast" to false,
