@@ -26,8 +26,8 @@ kotlin {
     @OptIn(ExperimentalKotlinGradlePluginApi::class)
     sourceSets {
         commonMain {
-            kotlin.srcDir("src/main/kotlin")
-            resources.setSrcDirs(listOf("src/main/resources"))
+            kotlin.setSrcDirs(listOf("source/main/kotlin"))
+            resources.setSrcDirs(listOf("source/main/resources"))
             generatedKotlin.setSrcDirs(
                 listOf(
                     "build/generated/compose/resourceGenerator/kotlin/commonResClass",
@@ -37,15 +37,29 @@ kotlin {
             )
         }
 
+        commonTest {
+            kotlin.setSrcDirs(listOf("source/test/kotlin"))
+            resources.setSrcDirs(listOf("source/test/resources"))
+        }
+
         jvmMain {
-            kotlin.srcDir("src/main@jvm/kotlin")
+            kotlin.setSrcDirs(listOf("source/main/target@jvm/kotlin"))
             resources.setSrcDirs(
                 listOf(
-                    "src/main@jvm/resources",
+                    "source/main/target@jvm/resources",
                     "build/generated/compose/resourceGenerator/assembledResources/jvmMain",
                 )
             )
-            generatedKotlin.srcDir("build/generated/compose/resourceGenerator/kotlin/jvmMainResourceCollectors")
+            generatedKotlin.setSrcDirs(
+                listOf(
+                    "build/generated/compose/resourceGenerator/kotlin/jvmMainResourceCollectors",
+                )
+            )
+        }
+
+        jvmTest {
+            kotlin.setSrcDirs(listOf("source/test/target@jvm/kotlin"))
+            resources.setSrcDirs(listOf("source/test/target@jvm/resources"))
         }
 
         commonMain.dependencies {
@@ -69,7 +83,7 @@ kotlin {
         }
 
         jvmMain.dependencies {
-            implementation(compose.desktop.currentOs)
+//            implementation(compose.desktop.currentOs)
 
             implementation("dev.nucleusframework:nucleus.nucleus-application:3.0.9")
             implementation("dev.nucleusframework:nucleus.window-runtime:3.0.9")
@@ -150,7 +164,7 @@ nucleus.application {
 compose.resources {
     customDirectory(
         sourceSetName = "commonMain",
-        directoryProvider = provider { layout.projectDirectory.dir("src/main/composeResources") }
+        directoryProvider = provider { layout.projectDirectory.dir("source/main/composeResources") }
     )
 }
 
