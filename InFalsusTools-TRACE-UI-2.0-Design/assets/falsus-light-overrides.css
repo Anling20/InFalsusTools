@@ -1,0 +1,63 @@
+/* TRACE UI 2.0 · DAYLIGHT PROOF — manual daylight refinements.
+   Only applies while <html data-theme="light">; dark mode is untouched. */
+
+/* 01 / Achievement poster cards — keep labels readable over bright jacket art. */
+html[data-theme="light"] .poster__bg{mix-blend-mode:multiply;opacity:.14;filter:saturate(1.08) contrast(1.02)}
+html[data-theme="light"] .poster--p .poster__bg{opacity:.1}
+html[data-theme="light"] .a-card::after{background:linear-gradient(180deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.84) 64%,#FFFFFF 96%)}
+html[data-theme="light"] .a-card .bot b{color:#10151C}
+html[data-theme="light"] .a-card .bot span{color:#39434F}
+html[data-theme="light"] .a-card .gr{background:rgba(255,255,255,.94);border:1px solid rgba(16,21,28,.14);border-radius:2px;padding:2px 6px;line-height:1;text-shadow:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* 02 / Potential window — the preview is a dark glass stage, so its overlaid copy stays light. */
+html[data-theme="light"] .pw-preview{background:#0A0D12}
+html[data-theme="light"] .pw-preview .scene{filter:blur(7px) brightness(.46) saturate(.95)}
+html[data-theme="light"] .pw-preview .veil{background:linear-gradient(120deg,rgba(6,8,11,.78),rgba(6,8,11,.22) 55%,rgba(6,8,11,.55)),radial-gradient(520px 280px at 78% 24%,rgba(31,95,214,.26),transparent 70%)}
+html[data-theme="light"] .pw-preview .scene-chip{color:rgba(255,255,255,.88);border-color:rgba(255,255,255,.3);background:rgba(6,8,11,.42)}
+html[data-theme="light"] .pw-preview .scene-mid{opacity:.92}
+html[data-theme="light"] .pw-preview .scene-mid .t{color:#F7F8FA;text-shadow:0 2px 24px rgba(0,0,0,.72)}
+html[data-theme="light"] .pw-preview .scene-mid .s{color:rgba(255,255,255,.8);text-shadow:0 1px 12px rgba(0,0,0,.7)}
+html[data-theme="light"] .pw-preview .scene-bot .fake{color:rgba(255,255,255,.8);text-shadow:0 1px 10px rgba(0,0,0,.7)}
+
+/* 03 / Cover prism + home hex motif — inline SVG attributes need daylight ink. */
+html[data-theme="light"] #cover .cover__beam path[stroke="rgba(62,139,255,.1)"]{stroke:rgba(31,95,214,.14)}
+html[data-theme="light"] #cover .cover__beam path[stroke="rgba(255,59,78,.16)"]{stroke:rgba(208,31,56,.18)}
+html[data-theme="light"] #cover .prism stop[stop-color="#FF3B4E"]{stop-color:#D01F38}
+html[data-theme="light"] #cover .prism stop[stop-color="#3E8BFF"]{stop-color:#1F5FD6}
+html[data-theme="light"] #cover .prism path[stroke="rgba(236,240,246,.2)"]{stroke:rgba(16,21,28,.22)}
+html[data-theme="light"] #cover .prism path[stroke="rgba(255,59,78,.35)"]{stroke:rgba(208,31,56,.38)}
+html[data-theme="light"] #cover .prism g[stroke="rgba(236,240,246,.07)"]{stroke:rgba(16,21,28,.08)}
+html[data-theme="light"] #cover .prism g[fill="#F2F3EF"]{fill:#10151C}
+html[data-theme="light"] #cover .prism circle[fill="#3E8BFF"]{fill:#1F5FD6}
+html[data-theme="light"] #cover .prism circle[fill="#FF3B4E"]{fill:#D01F38}
+html[data-theme="light"] #cover .prism circle[stroke="#FF3B4E"]{stroke:#D01F38}
+html[data-theme="light"] #cover .prism g[fill="rgba(236,240,246,.42)"]{fill:rgba(16,21,28,.58)}
+html[data-theme="light"] #cover .prism g[fill="rgba(242,243,239,.92)"]{fill:#10151C}
+html[data-theme="light"] #cover .prism text[fill="rgba(236,240,246,.55)"]{fill:rgba(16,21,28,.56)}
+html[data-theme="light"] #cover .prism g[fill="rgba(236,240,246,.5)"]{fill:rgba(16,21,28,.6)}
+html[data-theme="light"] .hexbg g[stroke="rgba(62,139,255,.18)"]{stroke:rgba(31,95,214,.26)}
+html[data-theme="light"] .hexbg circle[stroke="rgba(255,59,78,.45)"]{stroke:rgba(208,31,56,.45)}
+html[data-theme="light"] .hexbg circle[fill="#FF3B4E"]{fill:#D01F38}
+html[data-theme="light"] .spark path[stroke="#FF3B4E"]{stroke:#D01F38}
+html[data-theme="light"] .spark circle[fill="#FF3B4E"]{fill:#D01F38}
+html[data-theme="light"] .spark stop[stop-color="#FF3B4E"]{stop-color:#D01F38}
+
+/* 04 / Data Summary charts — inline SVG colours switched to daylight ink + deep signal. */
+html[data-theme="light"] .chart text[fill="#5E6A7A"]{fill:#566171}
+html[data-theme="light"] .chart text[fill="#8A96A8"]{fill:#566171}
+html[data-theme="light"] .chart text[fill="#F2F3EF"]{fill:#10151C}
+html[data-theme="light"] .chart text[fill="#3DDC97"]{fill:#0B7A53}
+html[data-theme="light"] .chart text[fill="#73ABFF"]{fill:#1F5FD6}
+html[data-theme="light"] .chart rect[fill="#11161F"]{fill:#FFFFFF;stroke:rgba(16,21,28,.24);filter:drop-shadow(0 2px 6px rgba(16,21,28,.12))}
+html[data-theme="light"] .chart line[stroke="rgba(236,240,246,.07)"]{stroke:rgba(16,21,28,.09)}
+html[data-theme="light"] .chart line[stroke="rgba(236,240,246,.2)"]{stroke:rgba(16,21,28,.22)}
+html[data-theme="light"] .chart line[stroke="rgba(236,240,246,.06)"]{stroke:rgba(16,21,28,.07)}
+html[data-theme="light"] .chart path[stroke="rgba(62,139,255,.55)"]{stroke:rgba(31,95,214,.55)}
+html[data-theme="light"] .chart circle[stroke="#0C1016"]{stroke:#FFFFFF}
+html[data-theme="light"] .chart polyline[stroke="#3E8BFF"]{stroke:#1F5FD6}
+html[data-theme="light"] .chart polyline[stroke="#FF3B4E"]{stroke:#D01F38}
+html[data-theme="light"] .chart circle[fill="#FF3B4E"]{fill:#D01F38}
+html[data-theme="light"] .chart circle[fill="#3E8BFF"]{fill:#1F5FD6}
+html[data-theme="light"] .chart circle[fill="#FF6273"]{fill:#D01F38}
+html[data-theme="light"] .chart circle[fill="#8A96A8"]{fill:#667283}
+html[data-theme="light"] .chart stop[stop-color="#FF3B4E"]{stop-color:#D01F38}

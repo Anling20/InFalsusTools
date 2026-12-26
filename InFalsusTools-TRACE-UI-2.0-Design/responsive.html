@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRACE UI 2.0 · Responsive Lab · InFalsusTools</title>
+  <meta name="description" content="InFalsusTools TRACE UI 2.0 响应式设计规范：同一套界面在宽屏、紧凑桌面、平板与手机尺寸下的布局、导航和触控规范。">
+  <meta name="theme-color" content="#06080B">
+  <link rel="stylesheet" href="assets/falsus.css?v=2.0.5">
+  <link rel="stylesheet" href="assets/falsus-light-overrides.css?v=2.0.5">
+  <link id="lightLink" rel="stylesheet" href="assets/falsus-light.css?v=2.0.5" disabled>
+  <link rel="stylesheet" href="assets/i18n.css?v=2.0.5">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var t = q.get("theme");
+      if (t !== "light") t = "dark";
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.setAttribute("data-lang", q.get("lang") === "en" ? "en" : "zh");
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/responsive.css?v=2.0.5">
+</head>
+<body class="rv-body">
+  <a class="skip-link" href="#rvWorkbench">跳到响应式工作台</a>
+
+  <header class="rv-topbar">
+    <a class="rv-brand" href="index.html" title="返回 TRACE UI 2.0 总览">
+      <span id="rvLogo" class="rv-brand__logo"></span>
+      <span class="rv-brand__text"><b>TRACE <em>UI</em> 2.0</b><span>RESPONSIVE LAB</span></span>
+    </a>
+    <nav class="rv-topnav" aria-label="设计稿页面">
+      <a href="index.html">≤ 设计稿总览</a>
+      <a href="#rvBreakpoints">断点策略</a>
+      <a href="#rvWorkbench">实时工作台</a>
+      <a href="#rvGalley">14 屏矩阵</a>
+    </nav>
+    <div class="rv-topbar__tools">
+      <span class="rv-status"><i></i> LOCAL · v2.0.5</span>
+      <div class="theme-switch rv-toptheme" role="group" aria-label="设计稿配色">
+        <button type="button" data-rv-theme="dark" aria-pressed="true"><span id="rvThemeDarkIcon">DARK</span></button>
+        <button type="button" data-rv-theme="light" aria-pressed="false"><span id="rvThemeLightIcon">LIGHT</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="rv-main">
+    <section class="rv-hero" aria-labelledby="rvHeroTitle">
+      <div class="rv-hero__title">
+        <p class="rv-kicker"><span>03</span> RESPONSIVE SYSTEM</p>
+        <h1 id="rvHeroTitle">Same interface.<br><em>Every window.</em></h1>
+        <p class="rv-hero__cn">同一套 TRACE UI，<br>适配每一种窗口。</p>
+      </div>
+      <div class="rv-hero__copy">
+        <p class="rv-lead">从 390px 的手机到 1440px 的工作站，界面不是等比缩小，而是围绕同一条轨道重新编排：保留信息优先级、触控友好、导航永远可达。</p>
+        <dl class="rv-hero__stats">
+          <div><dt>14</dt><dd>个界面</dd></div>
+          <div><dt>05</dt><dd>代表尺寸</dd></div>
+          <div><dt>04</dt><dd>布局断点</dd></div>
+          <div><dt>02</dt><dd>配色模式</dd></div>
+        </dl>
+        <p class="rv-hero__note"><span>DESIGN DRAFT</span> 仅设计稿与布局说明 · 不含业务代码实现</p>
+      </div>
+    </section>
+
+    <section class="rv-section" id="rvBreakpoints" aria-labelledby="rvBpTitle">
+      <div class="rv-section__head">
+        <div>
+          <p class="rv-kicker">BREAKPOINT STRATEGY</p>
+          <h2 id="rvBpTitle">四个断点，一套秩序</h2>
+        </div>
+        <p class="rv-section__lead">宽度只是触发器。真正变化的是导航形态、列数与操作密度；色彩、字体、切角与信号线保持一致。</p>
+      </div>
+      <div class="rv-bp-grid">
+        <article class="rv-bp">
+          <div class="rv-bp__top"><span class="rv-bp__no">01 / WIDE</span><span class="rv-bp__range">≥ 1440px</span></div>
+          <div class="rv-bp__visual"><div class="rv-wire rv-wire--wide" aria-hidden="true"><i class="rv-wire__rail"></i><i class="rv-wire__top"></i><i class="rv-wire__a"></i><i class="rv-wire__b"></i><i class="rv-wire__c"></i></div></div>
+          <h3>宽屏 · 完整侧栏</h3>
+          <p>保留 236px 全功能侧栏、双栏总览与三栏数据看板。这是 1440×900 基准稿的原始编排。</p>
+          <ul class="rv-bp__specs">
+            <li><span>侧栏</span><b>236px 完整导航</b></li>
+            <li><span>主区</span><b>双栏 / 三栏看板</b></li>
+            <li><span>顶栏</span><b>面包屑 + 同步 + 搜索</b></li>
+          </ul>
+        </article>
+        <article class="rv-bp">
+          <div class="rv-bp__top"><span class="rv-bp__no">02 / COMPACT</span><span class="rv-bp__range">1101–1439px</span></div>
+          <div class="rv-bp__visual"><div class="rv-wire rv-wire--compact" aria-hidden="true"><i class="rv-wire__rail"></i><i class="rv-wire__top"></i><i class="rv-wire__a"></i><i class="rv-wire__b"></i><i class="rv-wire__c"></i></div></div>
+          <h3>紧凑桌面 · 密度收缩</h3>
+          <p>侧栏仍保留文字导航，但压缩为 208px；边距降低一级，双栏比例微调，保证 1280×800 仍有呼吸感。</p>
+          <ul class="rv-bp__specs">
+            <li><span>侧栏</span><b>208px 完整导航</b></li>
+            <li><span>主区</span><b>双栏 / 三栏看板</b></li>
+            <li><span>边距</span><b>24 / 18 / 12px 梯度</b></li>
+          </ul>
+        </article>
+        <article class="rv-bp">
+          <div class="rv-bp__top"><span class="rv-bp__no">03 / TABLET</span><span class="rv-bp__range">761–1100px</span></div>
+          <div class="rv-bp__visual"><div class="rv-wire rv-wire--tablet" aria-hidden="true"><i class="rv-wire__rail"></i><i class="rv-wire__top"></i><i class="rv-wire__a"></i><i class="rv-wire__b"></i><i class="rv-wire__c"></i></div></div>
+          <h3>平板 · 图标轨道</h3>
+          <p>侧栏收敛成 76px 图标轨道，文字标签隐藏、保留 tooltip；主区统一单列，工具条允许换行，底部导航不移位。</p>
+          <ul class="rv-bp__specs">
+            <li><span>侧栏</span><b>76px 图标轨道</b></li>
+            <li><span>主区</span><b>单列纵向滚动</b></li>
+            <li><span>触控</span><b>≥ 40px 点击区</b></li>
+          </ul>
+        </article>
+        <article class="rv-bp">
+          <div class="rv-bp__top"><span class="rv-bp__no">04 / MOBILE</span><span class="rv-bp__range">≤ 760px</span></div>
+          <div class="rv-bp__visual"><div class="rv-wire rv-wire--mobile" aria-hidden="true"><i class="rv-wire__rail"></i><i class="rv-wire__top"></i><i class="rv-wire__a"></i><i class="rv-wire__b"></i><i class="rv-wire__c"></i></div></div>
+          <h3>手机 · 底部四位 + 更多</h3>
+          <p>桌面侧栏转为 64px 底部 Tab（总览 / 历史 / 排行 / 设置）加「更多」面板；主区全宽，卡片单列，次要数据按优先级折叠。</p>
+          <ul class="rv-bp__specs">
+            <li><span>导航</span><b>底部 4 Tab + 更多抽屉</b></li>
+            <li><span>主区</span><b>全宽单列 · 16px 边距</b></li>
+            <li><span>触控</span><b>≥ 44px 点击区</b></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="rv-section" id="rvWorkbench" aria-labelledby="rvWorkbenchTitle">
+      <div class="rv-section__head">
+        <div>
+          <p class="rv-kicker">LIVE WORKBENCH</p>
+          <h2 id="rvWorkbenchTitle">实时工作台</h2>
+        </div>
+        <p class="rv-section__lead">选择界面与尺寸，在下方直接体验重排后的布局。工作台里的导航、主题按钮和「更多」抽屉均可点击。</p>
+      </div>
+
+      <div class="rv-workbench" id="rvStageWrap">
+        <div class="rv-workbench__bar">
+          <div class="rv-pickers">
+            <label class="rv-picker" for="rvScreenSelect">
+              <span>SCREEN / 界面</span>
+              <select id="rvScreenSelect" aria-label="选择界面"></select>
+            </label>
+            <div class="rv-picker rv-picker--steps" aria-label="切换界面">
+              <button type="button" id="rvPrevScreen" aria-label="上一个界面" title="上一个界面">‹</button>
+              <button type="button" id="rvNextScreen" aria-label="下一个界面" title="下一个界面">›</button>
+            </div>
+          </div>
+          <div class="rv-devicetabs" id="rvDeviceTabs" role="group" aria-label="预览尺寸"></div>
+          <div class="rv-actions" role="group" aria-label="预览控制">
+            <button type="button" class="rv-iconbtn" id="rvFit" title="适应窗口大小" aria-label="适应窗口大小">FIT</button>
+            <span class="rv-actions__sep"></span>
+            <button type="button" class="rv-iconbtn" id="rvZoomOut" title="缩小" aria-label="缩小">−</button>
+            <span class="rv-zoomlabel" id="rvZoomLabel">100%</span>
+            <button type="button" class="rv-iconbtn" id="rvZoomIn" title="放大" aria-label="放大">+</button>
+            <span class="rv-actions__sep"></span>
+            <button type="button" class="rv-iconbtn" id="rvFull" title="全屏预览" aria-label="全屏预览">⤢</button>
+            <button type="button" class="rv-iconbtn" id="rvReset" title="重置视图" aria-label="重置视图">↺</button>
+          </div>
+        </div>
+        <div class="rv-meta" aria-live="polite">
+          <span class="rv-badge" id="rvMetaBreakpoint">WIDE</span>
+          <span>CONTAINER <b id="rvMetaDims">1440 × 900</b></span>
+          <span>SCALE <b id="rvMetaScale">100%</b></span>
+          <span>NOTE <b id="rvMetaNote">全功能侧栏</b></span>
+        </div>
+        <div class="rv-stage-scroll" id="rvStageScroll" tabindex="0" aria-label="响应式预览画布">
+          <div class="rv-stage">
+            <div class="rv-scaler" id="rvScaler">
+              <div class="rv-device" id="rvDevice" aria-label="界面预览"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv-legend">
+        <span><i style="--dot:var(--red)"></i>红色 = 信号 / 主操作</span>
+        <span><i style="--dot:var(--blue)"></i>蓝色 = 信息 / 链接</span>
+        <span><i style="--dot:var(--mint)"></i>绿色 = 成功 / 在线</span>
+        <span><i style="--dot:var(--amber)"></i>琥珀 = 规划中 / 提示</span>
+        <span class="rv-legend__hint">提示：手机模式下点击底部「更多」打开全部导航</span>
+      </div>
+    </section>
+
+    <section class="rv-section" id="rvGalley" aria-labelledby="rvGalleyTitle">
+      <div class="rv-section__head">
+        <div>
+          <p class="rv-kicker">ALL SCREENS</p>
+          <h2 id="rvGalleyTitle">14 屏矩阵</h2>
+        </div>
+        <p class="rv-section__lead">同一个界面的不同尺寸排在一起，差异一目了然。切换下方基准尺寸，点击任意卡片载入工作台。</p>
+      </div>
+      <div class="rv-gallery-bar">
+        <div class="rv-seg" id="rvGalleryDevices" role="group" aria-label="矩阵基准尺寸"></div>
+        <p class="rv-gallery-note"><span id="rvGalleryNote">390 × 844 · 手机</span><i></i>共 14 个界面 · 点击卡片载入工作台</p>
+      </div>
+      <div class="rv-thumb-grid" id="rvThumbGrid"></div>
+    </section>
+
+    <section class="rv-section rv-section--last" aria-labelledby="rvPlanTitle">
+      <div class="rv-plan">
+        <div class="rv-plan__intro">
+          <p class="rv-kicker">RE-FLOW, NOT SHRINK</p>
+          <h2 id="rvPlanTitle">不是缩小的截图，<br>而是重新编排的界面。</h2>
+          <p>TRACE UI 2.0 的响应式规则只改变布局与密度，不改变设计语言：同一套色彩 Token、同一套字体层级、同一套切角与细节。宽屏与手机并排，仍然一眼可辨认。</p>
+        </div>
+        <ul class="rv-plan__list">
+          <li><span>01</span><div><b>导航先变</b><p>完整侧栏 → 图标轨道 → 底部 Tab +「更多」抽屉，所有界面入口在任意尺寸都可到达。</p></div></li>
+          <li><span>02</span><div><b>主区再排</b><p>多栏看板降为单列，卡片顺序按任务优先级重排；表格保留核心列，次要信息折叠或隐藏。</p></div></li>
+          <li><span>03</span><div><b>触控与可读性兜底</b><p>手机端可点击元素不小于 44px，正文不缩小到 13px 以下，横向溢出为零，数据面板内部允许纵向滚动。</p></div></li>
+          <li><span>04</span><div><b>主题与语言一致</b><p>四个断点 × 暗夜 / 日光两套配色 × 中 / 英双语，使用同一套变量与文案映射，不单独维护移动端主题。</p></div></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rv-footer">
+    <span>InFalsusTools · TRACE UI 2.0 · INK &amp; SIGNAL</span>
+    <span>Responsive Lab · v2.0.5 · <a href="index.html">返回设计稿总览 ↗</a></span>
+  </footer>
+
+  <script src="assets/icons.js?v=2.0.5"></script>
+  <script src="assets/screens-core.js?v=2.0.5"></script>
+  <script src="assets/screens-studio.js?v=2.0.5"></script>
+  <script src="assets/screens-more.js?v=2.0.5"></script>
+  <script src="assets/i18n-data.js?v=2.0.5"></script>
+  <script src="assets/i18n.js?v=2.0.5"></script>
+  <script src="assets/responsive.js?v=2.0.5"></script>
+</body>
+</html>
