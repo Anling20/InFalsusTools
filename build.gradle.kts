@@ -1,12 +1,13 @@
 import dev.nucleusframework.desktop.application.dsl.CompressionLevel
 import dev.nucleusframework.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
 
 plugins {
-    kotlin("multiplatform") version "2.4.21"
-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.21"
+    kotlin("multiplatform") version "2.5.0"
+    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0"
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
     id("org.jetbrains.compose") version "1.13.0"
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.4.21"
     id("dev.nucleusframework") version "3.0.9"
 }
 
@@ -21,7 +22,21 @@ repositories {
 kotlin {
     jvmToolchain(25)
 
-    jvm()
+    jvm {
+        compilerOptions {
+            jvmDefault.set(JvmDefaultMode.NO_COMPATIBILITY)
+        }
+    }
+
+    compilerOptions {
+        freeCompilerArgs.addAll(
+            "-Xexpect-actual-classes", // Suppress warning
+            "-Xcompanion-blocks-and-extensions",
+            "-Xfull-value-classes",
+            "-Xstrict-equality-for-structural-classes",
+            "-Xname-based-destructuring=complete",
+        )
+    }
 
     @OptIn(ExperimentalKotlinGradlePluginApi::class)
     sourceSets {
@@ -66,39 +81,41 @@ kotlin {
             implementation("org.jetbrains.compose.runtime:runtime:1.13.0")
             implementation("org.jetbrains.compose.ui:ui:1.13.0")
             implementation("org.jetbrains.compose.foundation:foundation:1.13.0")
-            implementation("org.jetbrains.compose.material3:material3:1.12.0-alpha03")
+            implementation("org.jetbrains.compose.material3:material3:1.13.0")
             implementation("org.jetbrains.compose.components:components-resources:1.13.0")
+            implementation("org.jetbrains.androidx.navigation3:navigation3-ui:1.2.0")
 
-            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0-RC")
-            implementation("dev.chrisbanes.haze:haze-blur:2.0.1")
-            implementation("dev.chrisbanes.haze:haze-blur-material3:2.0.1")
+            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
+            implementation("dev.chrisbanes.haze:haze-blur:2.2.0")
+            implementation("dev.chrisbanes.haze:haze-blur-material3:2.2.0")
             implementation("com.russhwolf:multiplatform-settings:1.3.0")
-            implementation("io.github.vinceglb:filekit-core:0.16.0")
-            implementation("io.github.vinceglb:filekit-dialogs-compose:0.16.0")
-            implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
-            implementation("io.ktor:ktor-client-core:3.6.0")
-            implementation("io.ktor:ktor-client-cio:3.6.0")
-            implementation("io.ktor:ktor-client-content-negotiation:3.6.0")
-            implementation("io.ktor:ktor-serialization-kotlinx-json:3.6.0")
+            implementation("io.github.vinceglb:filekit-core:0.17.1")
+            implementation("io.github.vinceglb:filekit-dialogs-compose:0.17.1")
+            implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.9.1")
+            implementation("io.ktor:ktor-client-core:3.6.3")
+            implementation("io.ktor:ktor-client-cio:3.6.3")
+            implementation("io.ktor:ktor-client-content-negotiation:3.6.3")
+            implementation("io.ktor:ktor-serialization-kotlinx-json:3.6.3")
         }
 
         jvmMain.dependencies {
-//            implementation(compose.desktop.currentOs)
+            implementation("dev.nucleusframework:nucleus.nucleus-application:3.0.9") {
+                exclude(group = "org.jetbrains.compose.material", module = "material")
+            }
 
-            implementation("dev.nucleusframework:nucleus.nucleus-application:3.0.9")
             implementation("dev.nucleusframework:nucleus.window-runtime:3.0.9")
             implementation("dev.nucleusframework:nucleus.taskbar-progress-tao:3.0.9")
             implementation("dev.nucleusframework:nucleus.updater-runtime:3.0.9")
             implementation("dev.nucleusframework:nucleus.native-http:3.0.9")
             implementation("dev.nucleusframework:nucleus.global-hotkey:3.0.9")
 
-            runtimeOnly("ch.qos.logback:logback-classic:1.6.6")
+            runtimeOnly("ch.qos.logback:logback-classic:1.6.10")
         }
     }
 }
 
 nucleus.application {
-    mainClass = "cn.anling.inftool.MainKt"
+    mainClass = "cn.anling.inftool.app.MainKt"
 
     nativeDistributions {
         targetFormats(

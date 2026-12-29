@@ -1,6 +1,6 @@
-import cn.anling.inftool.ranking.PlayRecordsContainer
-import cn.anling.inftool.ranking.Ranking
-import cn.anling.inftool.ranking.SongPlay
+import cn.anling.inftool.core.ranking.PlayRecordsContainer
+import cn.anling.inftool.core.ranking.Ranking
+import cn.anling.inftool.core.ranking.SongPlay
 import io.github.vinceglb.filekit.*
 import kotlinx.serialization.json.Json
 
@@ -14,7 +14,7 @@ suspend fun main() {
         }
 
     val flatMap = map
-        .flatMap { (user, playList) ->
+        .flatMap { (user = userName, playList = records) ->
             playList.map {
                 user to it
             }
@@ -22,10 +22,12 @@ suspend fun main() {
 
     val ranking: Ranking = flatMap
         .groupBy { it.second.id }
-        .mapValues { (_, playList) ->
+        .mapValues { entry ->
+            val [_, playList] = entry
             playList.groupBy { it.second.difficult }
-                .mapValues { (_, playList) ->
-                    playList.map { (user, play) ->
+                .mapValues { inner ->
+                    val [_, playList] = inner
+                    playList.map { [user, play] ->
                         SongPlay(
                             user = user,
                             score = play.score,

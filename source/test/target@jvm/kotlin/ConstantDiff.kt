@@ -1,11 +1,11 @@
-import cn.anling.inftool.Difficult.*
-import cn.anling.inftool.readStringSync
-import cn.anling.inftool.song.ConstantTable
-import cn.anling.inftool.song.Songs
+import cn.anling.inftool.core.model.Difficult.*
+import cn.anling.inftool.core.song.ConstantTable
+import cn.anling.inftool.core.song.Songs
 import io.github.vinceglb.filekit.PlatformFile
+import io.github.vinceglb.filekit.readString
 import kotlinx.serialization.json.Json
 
-fun main() {
+suspend fun main() {
     val oldJson = """
 {
   "2": {
@@ -493,7 +493,7 @@ fun main() {
 
     val old = Json.decodeFromString<ConstantTable>(oldJson)
     val new = Json.decodeFromString<ConstantTable>(
-        PlatformFile("C:/Users/Anling/IdeaProjects/InFalsusTools_Data/constants.json").readStringSync()
+        PlatformFile("C:/Users/Anling/IdeaProjects/InFalsusTools_Data/constants.json").readString()
     )
 
     val diff = old.filter { it.value != new[it.key] }.keys.flatMap { id ->
@@ -513,7 +513,7 @@ fun main() {
         }
     }
 
-    val diffStrings = diff.sortedBy { it.first }.map { (id, difficult) ->
+    val diffStrings = diff.sortedBy { it.first }.map { [id, difficult] ->
         buildString {
             append(id)
             append("(")
